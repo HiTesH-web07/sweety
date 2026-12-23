@@ -1,9 +1,8 @@
 import { addDays, getToday } from '../../shared/dates.js';
 import { SLOT_IDS } from '../../shared/readings.js';
+import { DEMO_USER } from '../../shared/users.js';
 import { pool } from '../db/index.js';
 import { createUser } from './users.js';
-
-export const DEMO_USER = { name: 'Demo User', email: 'demo@sweety.app', password: 'Demo@1234' };
 
 const DAYS_OF_HISTORY = 75;
 // A typical value for each slot, in the same order as SLOT_IDS.

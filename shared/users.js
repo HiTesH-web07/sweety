@@ -1,4 +1,7 @@
-// The rules for signing up. Used by both the React form and the API.
+// The demo account and the rules for signing up. Used by both the React app and the API.
+
+/** The public demo account: made by the seed script, filled in by "Try Demo". */
+export const DEMO_USER = { name: 'Demo User', email: 'demo@sweety.app', password: 'Demo@1234' };
 
 export const MIN_PASSWORD_LENGTH = 8;
 // bcrypt ignores everything after 72 bytes, so longer passwords are refused.

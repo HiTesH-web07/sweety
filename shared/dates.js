@@ -14,10 +14,6 @@ export function isValidDate(date) {
   return !Number.isNaN(parsed.getTime()) && toDateString(parsed) === date;
 }
 
-export function isValidMonth(month) {
-  return typeof month === 'string' && isValidDate(`${month}-01`);
-}
-
 export function addDays(date, days) {
   return toDateString(new Date(toUtc(date).getTime() + days * DAY_MS));
 }

@@ -14,9 +14,6 @@ const MIN_VALUE = 40;
 const MAX_VALUE = 600;
 export const MAX_READINGS_PER_DAY = SLOTS.length;
 
-// The most readings one API page can hold: a full month, which the logbook loads at once.
-export const MAX_PAGE_SIZE = 31 * MAX_READINGS_PER_DAY;
-
 export const MESSAGES = {
   valueRequired: 'Please enter a glucose value.',
   valueRange: `Value must be between ${MIN_VALUE} and ${MAX_VALUE} mg/dl.`,

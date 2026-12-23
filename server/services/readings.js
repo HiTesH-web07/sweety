@@ -1,4 +1,3 @@
-import { getMonthRange } from '../../shared/dates.js';
 import { MAX_READINGS_PER_DAY, MESSAGES, SLOT_IDS } from '../../shared/readings.js';
 import { isUniqueViolation, pool } from '../db/index.js';
 import { AppError } from '../errors.js';
@@ -17,19 +16,17 @@ export async function listReadings(userId, { from, to }) {
   return rows;
 }
 
-/** One page of a user's readings, newest first. `month` ("YYYY-MM") is optional. */
-export async function listReadingsPage(userId, { month, page, limit }) {
-  const range = month ? getMonthRange(month) : { from: '-infinity', to: 'infinity' };
-  const filter = 'WHERE user_id = $1 AND reading_date BETWEEN $2 AND $3';
-  const params = [userId, range.from, range.to];
-
+/** One page of a user's readings, newest first. */
+export async function listReadingsPage(userId, { page, limit }) {
   const [count, readings] = await Promise.all([
-    pool.query(`SELECT COUNT(*)::int AS total FROM readings ${filter}`, params),
+    pool.query('SELECT COUNT(*)::int AS total FROM readings WHERE user_id = $1', [userId]),
     pool.query(
-      `SELECT ${COLUMNS} FROM readings ${filter}
-       ORDER BY reading_date DESC, array_position($4::text[], slot) DESC
-       LIMIT $5 OFFSET $6`,
-      [...params, SLOT_IDS, limit, (page - 1) * limit],
+      `SELECT ${COLUMNS}
+       FROM readings
+       WHERE user_id = $1
+       ORDER BY reading_date DESC, array_position($2::text[], slot) DESC
+       LIMIT $3 OFFSET $4`,
+      [userId, SLOT_IDS, limit, (page - 1) * limit],
     ),
   ]);
 

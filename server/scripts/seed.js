@@ -1,6 +1,7 @@
 // Run with "npm run seed". Creates (or resets) the demo user and sample readings.
+import { DEMO_USER } from '../../shared/users.js';
 import { createTables, pool } from '../db/index.js';
-import { DEMO_USER, seedDemoUser } from '../services/demo.js';
+import { seedDemoUser } from '../services/demo.js';
 
 try {
   await createTables();

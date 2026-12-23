@@ -28,11 +28,11 @@ test('adds, lists, edits and deletes a reading', async () => {
     .expect(200);
   expect(edited.body).toEqual({ id: 1, date: DATE, slot: 'after_dinner', value: 120 });
 
-  const list = await client.get('/api/readings?month=2026-10').expect(200);
+  const list = await client.get('/api/readings').expect(200);
   expect(list.body.readings).toEqual([edited.body]);
 
   await client.delete('/api/readings/1').expect(204);
-  const emptyList = await client.get('/api/readings?month=2026-10').expect(200);
+  const emptyList = await client.get('/api/readings').expect(200);
   expect(emptyList.body.readings).toEqual([]);
 });
 
@@ -55,12 +55,9 @@ describe('pages', () => {
     expect(body).toEqual({ readings: [], page: 1, limit: 20, total: 0, totalPages: 0 });
   });
 
-  test.each(['page=0', 'page=abc', 'limit=0', 'limit=1000', 'month=2026-13'])(
-    'refuses ?%s',
-    async (query) => {
-      await client.get(`/api/readings?${query}`).expect(400);
-    },
-  );
+  test.each(['page=0', 'page=abc', 'limit=0', 'limit=1000'])('refuses ?%s', async (query) => {
+    await client.get(`/api/readings?${query}`).expect(400);
+  });
 });
 
 describe('value', () => {
@@ -151,7 +148,7 @@ test("cannot see, change or delete another user's readings", async () => {
   await addReading(client, DATE, 'morning', 100).expect(201);
   const other = await registerUser('Ravi');
 
-  const list = await other.get('/api/readings?month=2026-10').expect(200);
+  const list = await other.get('/api/readings').expect(200);
   expect(list.body.readings).toEqual([]);
   const report = await other.get(`/api/reports/daily?date=${DATE}`).expect(200);
   expect(report.body.count).toBe(0);
@@ -160,6 +157,6 @@ test("cannot see, change or delete another user's readings", async () => {
 
   // Each user has their own 4 slots, and the first user's reading is untouched.
   await addReading(other, DATE, 'morning', 90).expect(201);
-  const original = await client.get('/api/readings?month=2026-10').expect(200);
+  const original = await client.get('/api/readings').expect(200);
   expect(original.body.readings[0].value).toBe(100);
 });

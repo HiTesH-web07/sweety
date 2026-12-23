@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import { getToday, isValidMonth } from '../../shared/dates.js';
-import { MAX_PAGE_SIZE, validateReading } from '../../shared/readings.js';
+import { getToday } from '../../shared/dates.js';
+import { validateReading } from '../../shared/readings.js';
 import { AppError, throwIfInvalid } from '../errors.js';
 import * as readings from '../services/readings.js';
 
@@ -25,15 +25,11 @@ function readNumber(text, { name, fallback, max }) {
   return number;
 }
 
-// GET /api/readings?page=1&limit=20 (add &month=2026-10 for one month)
+// GET /api/readings?page=1&limit=20
 readingsRouter.get('/', async (req, res) => {
-  const { month } = req.query;
-  if (month !== undefined && !isValidMonth(month)) {
-    throw new AppError(400, 'Month must look like 2026-10.');
-  }
   const page = readNumber(req.query.page, { name: 'Page', fallback: 1, max: 100_000 });
-  const limit = readNumber(req.query.limit, { name: 'Limit', fallback: 20, max: MAX_PAGE_SIZE });
-  res.json(await readings.listReadingsPage(req.userId, { month, page, limit }));
+  const limit = readNumber(req.query.limit, { name: 'Limit', fallback: 20, max: 100 });
+  res.json(await readings.listReadingsPage(req.userId, { page, limit }));
 });
 
 readingsRouter.post('/', async (req, res) => {
