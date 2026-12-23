@@ -6,20 +6,29 @@ A small web app where a diabetes patient records up to 4 blood glucose readings 
 
 **Live app:** https://sweety-glucose.embarko.app (demo login: **demo@sweety.app** / **Demo@1234**)
 
-![The home page](docs/screenshots/0-home.png)
+![The dashboard](docs/screenshots/3-dashboard.png)
 
 ## What it does
 
-- A home page for visitors, with an example day that draws itself.
 - Sign up and log in. Passwords are hashed with bcrypt, and each user sees only their own readings.
-- Add, view, edit and delete readings in a logbook: one row per day, one column per time slot.
+- **Dashboard:** the 4 time slots of a day, each with its value and status, or a button to log it.
+- **Readings:** every reading, newest first, to edit or delete.
+- **Reports** for a selected date: daily, month-to-date and monthly (the whole previous month).
 - Clear messages for every validation rule, checked in the form and again in the API.
-- Three reports for a selected date: daily, month-to-date and monthly (the whole previous month).
+
+Each reading gets a status:
+
+| Status | mg/dl |
+|---|---|
+| Low | below 70 |
+| In range | 70 to 140 |
+| Slightly elevated | 141 to 180 |
+| High | above 180 |
 
 Bonus tasks done:
 
-- **Chart:** a line chart of the readings over the month (Recharts).
-- **Pagination:** `GET /api/readings?page=1&limit=20`, used by the History page.
+- **Chart:** a line chart of each day's average reading over the month (Recharts).
+- **Pagination:** `GET /api/readings?page=1&limit=20`, used by the Readings page.
 - **Docker:** `docker-compose.yml` starts PostgreSQL and the app.
 - **Frontend tests:** the reading form, with React Testing Library.
 
@@ -131,8 +140,10 @@ server/
   scripts/seed.js  Creates the demo user
   tests/
 client/src/
-  pages/           Home, login, register, logbook, history, reports
-  components/      Reading form (with its test), logbook table, chart
+  pages/           Home, log in and sign up, dashboard, readings, reports
+  components/      The parts the pages are made of, and the form tests
+  styles/          base.css is the design system: colours, buttons, fields, badges
+  ReadingActions.jsx  Opens the Add, Edit and Delete modals from any page
 ```
 
 ## API
@@ -145,7 +156,7 @@ All routes except register, login and logout need the login cookie. Errors look 
 | POST | `/api/auth/login` | Log in |
 | POST | `/api/auth/logout` | Log out |
 | GET | `/api/auth/me` | The logged-in user |
-| GET | `/api/readings?page=1&limit=20` | Readings, newest first. Add `&month=2026-10` for one month |
+| GET | `/api/readings?page=1&limit=20` | One page of readings, newest first |
 | POST | `/api/readings` | Add a reading: `{ date, slot, value }` |
 | PUT | `/api/readings/:id` | Change a reading |
 | DELETE | `/api/readings/:id` | Delete a reading |
@@ -157,11 +168,9 @@ All routes except register, login and logout need the login cookie. Errors look 
 
 | | |
 |---|---|
-| ![Login](docs/screenshots/1-login.png) | ![Logbook](docs/screenshots/2-logbook.png) |
-| ![Monthly report with chart](docs/screenshots/5-monthly-report.png) | ![Validation message](docs/screenshots/3-validation.png) |
-| ![History](docs/screenshots/7-history.png) | ![Daily report](docs/screenshots/4-daily-report.png) |
-
-<img src="docs/screenshots/6-phone.png" alt="The logbook on a phone" width="300">
+| ![Home](docs/screenshots/1-home.png) | ![Log in](docs/screenshots/2-login.png) |
+| ![Add a reading](docs/screenshots/4-add-reading.png) | ![Readings](docs/screenshots/5-readings.png) |
+| ![Reports](docs/screenshots/6-reports.png) | <img src="docs/screenshots/7-phone.png" alt="The dashboard on a phone" width="260"> |
 
 ## Notes
 
@@ -172,6 +181,7 @@ All routes except register, login and logout need the login cookie. Errors look 
 - **"Today" is the user's today.** The browser sends its time zone, so someone in India can add a reading just after midnight even though the server's clock (UTC) is still on the day before.
 - **The monthly report is always the month before the selected date**, as in the brief's example.
 - **The average is the average of all readings**, not of the daily averages.
+- **The status uses the same limits for all 4 slots.** Real targets differ per person, and between fasting and after a meal, so it is a guide and not medical advice.
 - **Decimals such as 120.5 are refused**, not rounded, with their own message.
 
 ### Design choices
@@ -186,5 +196,5 @@ All routes except register, login and logout need the login cookie. Errors look 
 - An end-to-end test in a real browser.
 - Password reset and email verification.
 - Numbered migration files. `schema.sql` can only create tables, not change existing ones.
-- A target range for each user, with readings outside it marked.
+- Status limits that each user can set, with separate ones for fasting.
 - Export of a report as PDF or CSV to share with a doctor.
