@@ -4,6 +4,8 @@ A small web app where a diabetes patient records up to 4 blood glucose readings 
 
 **Stack:** React (Vite), Node.js + Express, PostgreSQL. **Tests:** Vitest, Supertest and React Testing Library.
 
+**Live app:** https://sweety-glucose.embarko.app (demo login: **demo@sweety.app** / **Demo@1234**)
+
 ![The logbook](docs/screenshots/2-logbook.png)
 
 ## What it does
