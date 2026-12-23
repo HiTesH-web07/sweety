@@ -1,9 +1,20 @@
+import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   test: {
-    include: ['server/tests/**/*.test.js'],
     // The API tests share one database, so test files run one after another.
     fileParallelism: false,
+    projects: [
+      {
+        extends: true,
+        test: { name: 'server', environment: 'node', include: ['server/**/*.test.js'] },
+      },
+      {
+        extends: true,
+        plugins: [react()],
+        test: { name: 'client', environment: 'jsdom', include: ['client/**/*.test.jsx'] },
+      },
+    ],
   },
 });
