@@ -1,0 +1,370 @@
+/* The design system: colours, text, buttons, fields, cards and badges. */
+
+:root {
+  color-scheme: light;
+  --page: #f8fafc;
+  --surface: #ffffff;
+  --ink: #0f172a;
+  --ink-soft: #475569;
+  --line: #e2e8f0;
+  --control-line: #8291a7;
+  --hover: #f1f5f9;
+  --teal: #0d9488;
+  --teal-dark: #0f766e; /* behind white text and for teal text, where --teal is too light to read */
+  --teal-soft: #f0fdfa;
+  --danger: #b91c1c;
+  --danger-soft: #fef2f2;
+  --shadow: 0 1px 2px rgb(15 23 42 / 4%), 0 4px 16px rgb(15 23 42 / 4%);
+  --shadow-high: 0 12px 40px rgb(15 23 42 / 18%);
+
+  font-family: 'Inter Variable', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--page);
+}
+
+/* In numbers and dates every digit gets the same width, so they line up in columns. */
+input,
+strong,
+dd,
+table,
+.slot-value,
+.preview-value,
+.reading-value,
+.report-average,
+.report-range,
+.pagination,
+.page-header p,
+.days h2,
+.chart {
+  font-variant-numeric: tabular-nums;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+p,
+dl,
+dd,
+ul,
+figure {
+  padding: 0;
+  margin: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+h1,
+h2 {
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: 1.75rem;
+  font-weight: 650;
+}
+
+h2 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+small {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--ink-soft);
+}
+
+strong {
+  font-weight: 600;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+/* Read out by screen readers only. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Logo and top bar */
+
+.logo {
+  display: inline-flex;
+  gap: 0.55rem;
+  align-items: center;
+  font-size: 1.125rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.logo-icon {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  color: var(--surface);
+  background: var(--teal);
+  border-radius: 9px;
+}
+
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.top-bar-inner {
+  display: flex;
+  gap: 0.75rem 2rem;
+  align-items: center;
+  max-width: 70rem;
+  min-height: 4rem;
+  padding: 0.5rem 1.5rem;
+  margin: 0 auto;
+}
+
+/* Buttons */
+
+.button,
+.button-quiet {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  font-size: 0.9375rem;
+  font-weight: 550;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  transition: background-color 0.15s;
+}
+
+.button {
+  color: var(--surface);
+  background: var(--teal-dark);
+}
+
+.button:hover:not(:disabled) {
+  background: #115e59;
+}
+
+.button-quiet {
+  background: var(--surface);
+  border-color: var(--line);
+}
+
+.button-quiet:hover:not(:disabled) {
+  background: var(--hover);
+}
+
+.button-large {
+  min-height: 3rem;
+  padding: 0 1.4rem;
+  font-size: 1rem;
+}
+
+.button-danger {
+  background: var(--danger);
+}
+
+.button-danger:hover:not(:disabled) {
+  background: #991b1b;
+}
+
+.icon-button {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  color: var(--ink-soft);
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  transition: background-color 0.15s;
+}
+
+.icon-button:hover:not(:disabled) {
+  color: var(--ink);
+  background: var(--hover);
+}
+
+/* Fields */
+
+.form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.15rem;
+}
+
+.field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.field > label,
+.field > legend {
+  font-size: 0.875rem;
+  font-weight: 550;
+}
+
+.field-control {
+  display: flex;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--control-line);
+  border-radius: 10px;
+}
+
+.field-control:focus-within {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgb(13 148 136 / 18%);
+}
+
+.field-control:has([aria-invalid='true']) {
+  border-color: var(--danger);
+}
+
+.field-control input {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0 0.85rem;
+  background: none;
+  border: 0;
+  border-radius: inherit;
+  outline: 0;
+}
+
+.field-control .icon-button {
+  margin-right: 0.25rem;
+}
+
+.field-error {
+  font-size: 0.875rem;
+  color: var(--danger);
+}
+
+.alert {
+  padding: 0.7rem 0.9rem;
+  font-size: 0.9375rem;
+  color: var(--danger);
+  background: var(--danger-soft);
+  border-radius: 10px;
+}
+
+/* Cards and badges */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.slot-icon {
+  flex: none;
+  color: var(--teal);
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.8125rem;
+  font-weight: 550;
+  line-height: 1.3;
+  white-space: nowrap;
+  border-radius: 999px;
+}
+
+.status-low {
+  color: #4338ca;
+  background: #e0e7ff;
+}
+
+.status-in-range {
+  color: #047857;
+  background: #d1fae5;
+}
+
+.status-elevated {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.status-high {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+/* Loading */
+
+.loading {
+  min-height: 12rem;
+  background: var(--hover);
+  border-radius: 16px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .loading {
+    animation: pulse 1.4s ease-in-out 0.2s infinite alternate;
+  }
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0.4;
+  }
+}
+
+@media (max-width: 760px) {
+  .top-bar-inner {
+    padding: 0.5rem 1rem;
+  }
+}

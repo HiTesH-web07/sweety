@@ -13,7 +13,7 @@ export default defineConfig({
       {
         extends: true,
         plugins: [react()],
-        test: { name: 'client', environment: 'jsdom', include: ['client/**/*.test.jsx'] },
+        test: { name: 'client', environment: 'jsdom', include: ['client/**/*.test.{js,jsx}'] },
       },
     ],
   },
