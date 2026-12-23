@@ -80,7 +80,7 @@ export default function ReadingsPage() {
     <>
       <h1>Logbook</h1>
       <div className="readings-layout">
-        <div className="form-column" ref={formRef}>
+        <div className="form-column" ref={formRef} onSubmit={() => setMessage('')}>
           <ReadingForm
             key={formKey}
             initial={selected ?? { date: today, slot: SLOT_IDS[0] }}

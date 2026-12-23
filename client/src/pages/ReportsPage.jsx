@@ -5,12 +5,13 @@ import { useAuth } from '../AuthContext.jsx';
 import { api } from '../api.js';
 import Field from '../components/Field.jsx';
 import LogbookTable from '../components/LogbookTable.jsx';
+import ReadingsChart from '../components/ReadingsChart.jsx';
 import { formatRange, getUserToday } from '../dates.js';
 
 const REPORT_TYPES = [
   { id: 'daily', label: 'Daily' },
   { id: 'month-to-date', label: 'Month-to-date' },
-  { id: 'monthly', label: 'Previous month' },
+  { id: 'monthly', label: 'Monthly' },
 ];
 
 function Summary({ report }) {
@@ -54,7 +55,7 @@ function Report({ report }) {
   if (report.count === 0) {
     return (
       <p className="empty">
-        No readings for {formatRange(report)} yet. Add one in the logbook and it will show up here.
+        No readings for {formatRange(report)}. Add one in the logbook and it will show up here.
       </p>
     );
   }
@@ -66,7 +67,10 @@ function Report({ report }) {
       {report.type === 'daily' ? (
         <DailyReadings readings={report.readings} />
       ) : (
-        <LogbookTable days={daysWithReadings} readings={report.readings} />
+        <>
+          <ReadingsChart report={report} />
+          <LogbookTable days={daysWithReadings} readings={report.readings} />
+        </>
       )}
     </>
   );
