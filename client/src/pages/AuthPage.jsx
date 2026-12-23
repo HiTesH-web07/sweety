@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import { DEMO_USER, MIN_PASSWORD_LENGTH, validateRegistration } from '../../../shared/users.js';
 import { useAuth } from '../AuthContext.jsx';
 import { api } from '../api.js';
@@ -58,9 +58,7 @@ export default function AuthPage({ mode }) {
 
   return (
     <main className="auth">
-      <Link to="/" aria-label="Sweety home page">
-        <Logo />
-      </Link>
+      <Logo />
       <div className="card auth-card">
         <nav className="segments" aria-label="Log in or sign up">
           <NavLink to="/login" onClick={clearErrors}>

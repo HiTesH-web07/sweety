@@ -1,6 +1,7 @@
 import { ChartLine, Clock, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { SLOTS } from '../../../shared/readings.js';
+import { useAuth } from '../AuthContext.jsx';
 import Logo from '../components/Logo.jsx';
 import SlotIcon from '../components/SlotIcon.jsx';
 import StatusBadge from '../components/StatusBadge.jsx';
@@ -69,18 +70,28 @@ function PreviewCard() {
 }
 
 export default function HomePage() {
+  const { user } = useAuth();
+
   return (
     <div className="home">
       <header className="top-bar">
         <div className="top-bar-inner">
           <Logo />
           <nav className="home-nav">
-            <Link to="/login" className="text-link">
-              Log in
-            </Link>
-            <Link to="/register" className="button">
-              Get Started
-            </Link>
+            {user ? (
+              <Link to="/dashboard" className="button">
+                Dashboard
+              </Link>
+            ) : (
+              <>
+                <Link to="/login" className="text-link">
+                  Log in
+                </Link>
+                <Link to="/register" className="button">
+                  Get Started
+                </Link>
+              </>
+            )}
           </nav>
         </div>
       </header>
@@ -95,12 +106,20 @@ export default function HomePage() {
               monthly insights.
             </p>
             <div className="hero-actions">
-              <Link to="/register" className="button button-large">
-                Start Tracking
-              </Link>
-              <Link to="/login" state={{ demo: true }} className="button-quiet button-large">
-                Try Demo
-              </Link>
+              {user ? (
+                <Link to="/dashboard" className="button button-large">
+                  Open Dashboard
+                </Link>
+              ) : (
+                <>
+                  <Link to="/register" className="button button-large">
+                    Start Tracking
+                  </Link>
+                  <Link to="/login" state={{ demo: true }} className="button-quiet button-large">
+                    Try Demo
+                  </Link>
+                </>
+              )}
             </div>
           </div>
           <PreviewCard />
