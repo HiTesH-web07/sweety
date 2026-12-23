@@ -2,7 +2,7 @@
 
 A small web app where a diabetes patient records up to 4 blood glucose readings a day and sees daily and monthly reports.
 
-**Stack:** React (Vite), Node.js + Express, PostgreSQL. **Tests:** Vitest + Supertest.
+**Stack:** React (Vite), Node.js + Express, PostgreSQL. **Tests:** Vitest, Supertest and React Testing Library.
 
 ![The logbook](docs/screenshots/2-logbook.png)
 
@@ -12,7 +12,31 @@ A small web app where a diabetes patient records up to 4 blood glucose readings 
 - Add, view, edit and delete readings in a logbook: one row per day, one column per time slot.
 - Clear messages for every validation rule, checked in the form and again in the API.
 - Three reports for a selected date: daily, month-to-date and monthly (the whole previous month).
-- **Bonus:** a line chart of the readings over the month (Recharts).
+
+Bonus tasks done:
+
+- **Chart:** a line chart of the readings over the month (Recharts).
+- **Pagination:** `GET /api/readings?page=1&limit=20`, used by the History page.
+- **Docker:** `docker-compose.yml` starts PostgreSQL and the app.
+- **Frontend tests:** the reading form, with React Testing Library.
+
+## Quick start with Docker
+
+Create your settings file and put a long random value in `JWT_SECRET`:
+
+```bash
+cp .env.example .env
+```
+
+Start PostgreSQL and the app, with the demo user already created:
+
+```bash
+docker compose up --build
+```
+
+Open http://localhost:4000 and log in with **demo@sweety.app** / **Demo@1234**.
+
+The rest of this README is for running it without Docker.
 
 ## Install
 
@@ -26,7 +50,13 @@ The server and the client share one `package.json`, so this installs both.
 
 ## Set up the database
 
-Create a user and two databases, one for the app and one for the tests. Run this in `psql` as a PostgreSQL admin:
+If you have Docker, this starts a PostgreSQL with both databases ready:
+
+```bash
+docker compose up -d db
+```
+
+Otherwise, create a user and two databases, one for the app and one for the tests. Run this in `psql` as a PostgreSQL admin:
 
 ```sql
 CREATE ROLE sweety LOGIN PASSWORD 'sweety';
@@ -84,7 +114,7 @@ npm start
 npm test
 ```
 
-The tests call the real API with a real PostgreSQL database, because the most important rules (one reading per slot, each user's own data, the report figures) depend on it. They **empty the tables** of `TEST_DATABASE_URL`, never those of `DATABASE_URL`.
+This runs the API tests and the React form tests. The API tests use a real PostgreSQL database, because the most important rules (one reading per slot, each user's own data, the report figures) depend on it. They **empty the tables** of `TEST_DATABASE_URL`, never those of `DATABASE_URL`.
 
 ## Project structure
 
@@ -98,8 +128,8 @@ server/
   scripts/seed.js  Creates the demo user
   tests/
 client/src/
-  pages/           Login, register, logbook, reports
-  components/      Form, logbook table, chart
+  pages/           Login, register, logbook, history, reports
+  components/      Reading form (with its test), logbook table, chart
 ```
 
 ## API
@@ -112,7 +142,7 @@ All routes except register, login and logout need the login cookie. Errors look 
 | POST | `/api/auth/login` | Log in |
 | POST | `/api/auth/logout` | Log out |
 | GET | `/api/auth/me` | The logged-in user |
-| GET | `/api/readings?month=2026-10` | The readings of a month |
+| GET | `/api/readings?page=1&limit=20` | Readings, newest first. Add `&month=2026-10` for one month |
 | POST | `/api/readings` | Add a reading: `{ date, slot, value }` |
 | PUT | `/api/readings/:id` | Change a reading |
 | DELETE | `/api/readings/:id` | Delete a reading |
@@ -125,7 +155,8 @@ All routes except register, login and logout need the login cookie. Errors look 
 | | |
 |---|---|
 | ![Login](docs/screenshots/1-login.png) | ![Validation message](docs/screenshots/3-validation.png) |
-| ![Daily report](docs/screenshots/4-daily-report.png) | ![Monthly report with chart](docs/screenshots/5-monthly-report.png) |
+| ![History](docs/screenshots/7-history.png) | ![Daily report](docs/screenshots/4-daily-report.png) |
+| ![Monthly report with chart](docs/screenshots/5-monthly-report.png) | |
 
 <img src="docs/screenshots/6-phone.png" alt="The logbook on a phone" width="300">
 
@@ -149,7 +180,7 @@ All routes except register, login and logout need the login cookie. Errors look 
 
 ### With more time
 
-- Tests for the React form, and one end-to-end test in a browser.
+- An end-to-end test in a real browser.
 - Password reset and email verification.
 - Numbered migration files. `schema.sql` can only create tables, not change existing ones.
 - A target range for each user, with readings outside it marked.
