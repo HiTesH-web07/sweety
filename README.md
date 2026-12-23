@@ -6,10 +6,11 @@ A small web app where a diabetes patient records up to 4 blood glucose readings 
 
 **Live app:** https://sweety-glucose.embarko.app (demo login: **demo@sweety.app** / **Demo@1234**)
 
-![The logbook](docs/screenshots/2-logbook.png)
+![The home page](docs/screenshots/0-home.png)
 
 ## What it does
 
+- A home page for visitors, with an example day that draws itself.
 - Sign up and log in. Passwords are hashed with bcrypt, and each user sees only their own readings.
 - Add, view, edit and delete readings in a logbook: one row per day, one column per time slot.
 - Clear messages for every validation rule, checked in the form and again in the API.
@@ -130,7 +131,7 @@ server/
   scripts/seed.js  Creates the demo user
   tests/
 client/src/
-  pages/           Login, register, logbook, history, reports
+  pages/           Home, login, register, logbook, history, reports
   components/      Reading form (with its test), logbook table, chart
 ```
 
@@ -156,9 +157,9 @@ All routes except register, login and logout need the login cookie. Errors look 
 
 | | |
 |---|---|
-| ![Login](docs/screenshots/1-login.png) | ![Validation message](docs/screenshots/3-validation.png) |
+| ![Login](docs/screenshots/1-login.png) | ![Logbook](docs/screenshots/2-logbook.png) |
+| ![Monthly report with chart](docs/screenshots/5-monthly-report.png) | ![Validation message](docs/screenshots/3-validation.png) |
 | ![History](docs/screenshots/7-history.png) | ![Daily report](docs/screenshots/4-daily-report.png) |
-| ![Monthly report with chart](docs/screenshots/5-monthly-report.png) | |
 
 <img src="docs/screenshots/6-phone.png" alt="The logbook on a phone" width="300">
 
