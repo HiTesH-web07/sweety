@@ -1,0 +1,36 @@
+# "docker compose up --build" starts PostgreSQL and the app at http://localhost:4000.
+# "docker compose up -d db" starts only PostgreSQL, for "npm run dev" and "npm test".
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: sweety
+      POSTGRES_PASSWORD: sweety
+      POSTGRES_DB: sweety
+    ports:
+      - '127.0.0.1:5432:5432'
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./docker/create-test-database.sql:/docker-entrypoint-initdb.d/create-test-database.sql:ro
+    healthcheck:
+      # Checks over TCP: while PostgreSQL is still setting up, it only listens on a local socket.
+      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U sweety']
+      interval: 3s
+      retries: 20
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://sweety:sweety@db:5432/sweety
+      # Docker Compose reads this from the .env file next to it.
+      JWT_SECRET: ${JWT_SECRET:?Copy .env.example to .env and set JWT_SECRET}
+      PORT: 4000
+      SEED_DEMO_USER: 'true'
+    ports:
+      - '4000:4000'
+
+volumes:
+  db-data:
