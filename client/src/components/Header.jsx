@@ -23,6 +23,7 @@ export default function Header() {
           <NavLink to="/" end>
             Logbook
           </NavLink>
+          <NavLink to="/history">History</NavLink>
           <NavLink to="/reports">Reports</NavLink>
         </nav>
         <div className="account">

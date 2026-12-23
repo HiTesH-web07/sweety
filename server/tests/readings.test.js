@@ -29,18 +29,38 @@ test('adds, lists, edits and deletes a reading', async () => {
   expect(edited.body).toEqual({ id: 1, date: DATE, slot: 'after_dinner', value: 120 });
 
   const list = await client.get('/api/readings?month=2026-10').expect(200);
-  expect(list.body).toEqual([edited.body]);
+  expect(list.body.readings).toEqual([edited.body]);
 
   await client.delete('/api/readings/1').expect(204);
   const emptyList = await client.get('/api/readings?month=2026-10').expect(200);
-  expect(emptyList.body).toEqual([]);
+  expect(emptyList.body.readings).toEqual([]);
 });
 
-test('lists a day in slot order, not in the order it was entered', async () => {
-  await addReading(client, DATE, 'after_dinner', 130).expect(201);
-  await addReading(client, DATE, 'morning', 100).expect(201);
-  const { body } = await client.get('/api/readings?month=2026-10').expect(200);
-  expect(body.map((reading) => reading.slot)).toEqual(['morning', 'after_dinner']);
+describe('pages', () => {
+  test('splits the readings into pages, newest first', async () => {
+    await addReading(client, '2026-10-14', 'morning', 101).expect(201);
+    await addReading(client, '2026-10-15', 'after_dinner', 103).expect(201);
+    await addReading(client, '2026-10-15', 'morning', 102).expect(201);
+
+    const first = await client.get('/api/readings?page=1&limit=2').expect(200);
+    expect(first.body).toMatchObject({ page: 1, limit: 2, total: 3, totalPages: 2 });
+    expect(first.body.readings.map((reading) => reading.value)).toEqual([103, 102]);
+
+    const second = await client.get('/api/readings?page=2&limit=2').expect(200);
+    expect(second.body.readings.map((reading) => reading.value)).toEqual([101]);
+  });
+
+  test('uses page 1 and a limit of 20 by default', async () => {
+    const { body } = await client.get('/api/readings').expect(200);
+    expect(body).toEqual({ readings: [], page: 1, limit: 20, total: 0, totalPages: 0 });
+  });
+
+  test.each(['page=0', 'page=abc', 'limit=0', 'limit=1000', 'month=2026-13'])(
+    'refuses ?%s',
+    async (query) => {
+      await client.get(`/api/readings?${query}`).expect(400);
+    },
+  );
 });
 
 describe('value', () => {
@@ -110,7 +130,10 @@ describe('one reading per slot and 4 per day', () => {
 
   test('still allows changing a value on a full day', async () => {
     await fillDay(DATE);
-    await client.put('/api/readings/1').send({ date: DATE, slot: 'morning', value: 95 }).expect(200);
+    await client
+      .put('/api/readings/1')
+      .send({ date: DATE, slot: 'morning', value: 95 })
+      .expect(200);
   });
 
   test('refuses to move a reading onto a slot that is taken', async () => {
@@ -129,7 +152,7 @@ test("cannot see, change or delete another user's readings", async () => {
   const other = await registerUser('Ravi');
 
   const list = await other.get('/api/readings?month=2026-10').expect(200);
-  expect(list.body).toEqual([]);
+  expect(list.body.readings).toEqual([]);
   const report = await other.get(`/api/reports/daily?date=${DATE}`).expect(200);
   expect(report.body.count).toBe(0);
   await other.put('/api/readings/1').send({ date: DATE, slot: 'morning', value: 50 }).expect(404);
@@ -138,5 +161,5 @@ test("cannot see, change or delete another user's readings", async () => {
   // Each user has their own 4 slots, and the first user's reading is untouched.
   await addReading(other, DATE, 'morning', 90).expect(201);
   const original = await client.get('/api/readings?month=2026-10').expect(200);
-  expect(original.body[0].value).toBe(100);
+  expect(original.body.readings[0].value).toBe(100);
 });

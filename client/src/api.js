@@ -1,3 +1,4 @@
+import { MAX_PAGE_SIZE } from '../../shared/readings.js';
 import { userTimeZone } from './dates.js';
 
 /** An error from the API. `fields` maps a form field to its message. */
@@ -38,7 +39,11 @@ export const api = {
   logout: () => request('POST', '/auth/logout'),
   getCurrentUser: () => request('GET', '/auth/me'),
 
-  getReadings: (month) => request('GET', `/readings?month=${month}`),
+  getMonthReadings: async (month) => {
+    const { readings } = await request('GET', `/readings?month=${month}&limit=${MAX_PAGE_SIZE}`);
+    return readings;
+  },
+  getReadingsPage: (page) => request('GET', `/readings?page=${page}&limit=20`),
   addReading: (reading) => request('POST', '/readings', reading),
   updateReading: (id, reading) => request('PUT', `/readings/${id}`, reading),
   deleteReading: (id) => request('DELETE', `/readings/${id}`),

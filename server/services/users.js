@@ -30,7 +30,9 @@ export async function checkLogin({ email, password }) {
     throw new AppError(400, 'Please enter your email and password.');
   }
 
-  const { rows } = await pool.query('SELECT * FROM users WHERE email = $1', [normalizeEmail(email)]);
+  const { rows } = await pool.query('SELECT * FROM users WHERE email = $1', [
+    normalizeEmail(email),
+  ]);
   const user = rows[0];
   const isCorrect = user && (await bcrypt.compare(password, user.password_hash));
   // The same message for both cases, so it does not reveal which emails are registered.

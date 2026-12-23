@@ -1,6 +1,7 @@
 import { Navigate, Outlet, Route, Routes } from 'react-router-dom';
 import { useAuth } from './AuthContext.jsx';
 import Header from './components/Header.jsx';
+import HistoryPage from './pages/HistoryPage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import ReadingsPage from './pages/ReadingsPage.jsx';
 import RegisterPage from './pages/RegisterPage.jsx';
@@ -36,6 +37,7 @@ export default function App() {
       </Route>
       <Route element={<LoggedInOnly />}>
         <Route path="/" element={<ReadingsPage />} />
+        <Route path="/history" element={<HistoryPage />} />
         <Route path="/reports" element={<ReportsPage />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

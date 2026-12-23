@@ -544,6 +544,43 @@ button:disabled {
   background: var(--ink);
 }
 
+/* History */
+
+.history {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.history th,
+.history td {
+  padding: 0.65rem 0.25rem;
+  text-align: left;
+  border-top: 1px solid var(--line);
+}
+
+.history thead th {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  border-top: 0;
+}
+
+.history .pad {
+  margin-right: 0.6rem;
+}
+
+.history th:last-child,
+.history td:last-child {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.pagination {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
 /* Reports */
 
 .report-controls {
@@ -690,27 +727,20 @@ button:disabled {
   }
 
   .header-inner {
+    flex-wrap: wrap;
     gap: 0.5rem;
     padding: 0.6rem 1rem;
   }
 
-  .logo {
-    gap: 0.4rem;
-    font-size: 1.1rem;
-  }
-
-  .header .logo .pad {
-    width: 0.4rem;
-  }
-
+  /* The links get a row of their own below the logo and "Log out". */
   .nav {
-    gap: 0;
+    order: 1;
+    width: 100%;
   }
 
-  .nav a,
-  .account .button-plain {
-    padding: 0.35rem 0.55rem;
-    font-size: 0.95rem;
+  .nav a {
+    flex: 1;
+    text-align: center;
   }
 
   .card {

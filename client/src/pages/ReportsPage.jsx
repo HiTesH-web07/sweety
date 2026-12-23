@@ -115,12 +115,7 @@ export default function ReportsPage() {
         />
         <div className="tabs" role="group" aria-label="Report">
           {REPORT_TYPES.map(({ id, label }) => (
-            <button
-              key={id}
-              type="button"
-              aria-pressed={type === id}
-              onClick={() => setType(id)}
-            >
+            <button key={id} type="button" aria-pressed={type === id} onClick={() => setType(id)}>
               {label}
             </button>
           ))}

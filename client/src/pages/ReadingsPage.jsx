@@ -30,7 +30,7 @@ export default function ReadingsPage() {
     // If the user has moved to another month by the time this one arrives, ignore it.
     let isCurrent = true;
     api
-      .getReadings(month)
+      .getMonthReadings(month)
       .then((loaded) => {
         if (!isCurrent) return;
         setReadings(loaded);

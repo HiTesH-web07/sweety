@@ -26,7 +26,8 @@ export default function LogbookTable({ days, readings, selected, onSelect }) {
         {days.map((day) => (
           <tr key={day} className={day === today ? 'today' : undefined}>
             <th scope="row">
-              {formatDay(day)} <span className="weekday">{day === today ? 'Today' : formatWeekday(day)}</span>
+              {formatDay(day)}{' '}
+              <span className="weekday">{day === today ? 'Today' : formatWeekday(day)}</span>
             </th>
             {SLOTS.map(({ id: slot, label }) => {
               const reading = byCell.get(`${day} ${slot}`);
