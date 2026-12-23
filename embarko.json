@@ -1,4 +1,3 @@
 {
-  "lock": false,
-  "database": "postgres"
+  "lock": false
 }
