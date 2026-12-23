@@ -1,0 +1,525 @@
+:root {
+  color-scheme: light;
+  --page: #e9eff4;
+  --surface: #ffffff;
+  --ink: #17233b;
+  --ink-soft: #56627a;
+  --line: #d3dce5;
+  --tint: #f1f5f8;
+  --danger: #b42318;
+
+  /* One colour per time slot, used in the logbook, the reports and the chart. */
+  --slot-morning: #d97706;
+  --slot-after_breakfast: #0e9384;
+  --slot-after_lunch: #2563eb;
+  --slot-after_dinner: #a21caf;
+
+  font-family: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--page);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+p,
+dl,
+dd,
+ul {
+  margin: 0;
+}
+
+h1 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+small {
+  font-size: 0.8em;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--slot-after_lunch);
+  outline-offset: 2px;
+}
+
+/* Layout */
+
+.page {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 1.75rem 1.25rem 4rem;
+}
+
+.card {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  min-width: 0;
+  padding: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.readings-layout {
+  display: grid;
+  grid-template-columns: 18rem minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.form-column {
+  position: sticky;
+  top: 1.25rem;
+}
+
+.loading,
+.hint {
+  color: var(--ink-soft);
+}
+
+.loading {
+  padding: 1rem;
+}
+
+.hint {
+  font-size: 0.9rem;
+}
+
+.status-message {
+  min-height: 1.5rem;
+  margin-top: 0.75rem;
+  font-size: 0.95rem;
+}
+
+.alert {
+  padding: 0.6rem 0.8rem;
+  color: var(--danger);
+  background: #fdf0ee;
+  border-radius: 6px;
+}
+
+.empty {
+  padding: 2rem 0;
+  color: var(--ink-soft);
+}
+
+/* Header */
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  align-items: center;
+  padding: 0.75rem 1.25rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  display: inline-flex;
+  gap: 0.6rem;
+  align-items: center;
+  font-size: 1.35rem;
+  font-weight: 750;
+}
+
+.logo-strip {
+  display: inline-flex;
+  gap: 3px;
+  padding: 5px;
+  background: var(--ink);
+  border-radius: 5px;
+}
+
+.pad {
+  display: inline-block;
+  flex: none;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 2px;
+}
+
+.slot-morning {
+  background: var(--slot-morning);
+}
+.slot-after_breakfast {
+  background: var(--slot-after_breakfast);
+}
+.slot-after_lunch {
+  background: var(--slot-after_lunch);
+}
+.slot-after_dinner {
+  background: var(--slot-after_dinner);
+}
+
+.nav {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.nav a {
+  padding: 0.35rem 0;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+
+.nav a.active {
+  font-weight: 650;
+  border-color: var(--ink);
+}
+
+.account {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  margin-left: auto;
+}
+
+.account-name {
+  max-width: 14rem;
+  overflow: hidden;
+  color: var(--ink-soft);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Forms and buttons */
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.button,
+.button-plain {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+}
+
+.button {
+  font-weight: 650;
+  color: var(--surface);
+  background: var(--ink);
+}
+
+.button:hover:enabled {
+  background: #2a3c60;
+}
+
+.button-plain {
+  background: none;
+  border-color: var(--line);
+}
+
+.button-plain:hover:enabled {
+  background: var(--tint);
+}
+
+.button-danger {
+  color: var(--danger);
+}
+
+.field {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.field label {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 0.7rem;
+  background: var(--surface);
+  border: 1px solid #8794a8;
+  border-radius: 6px;
+}
+
+.field [aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.field .value-input {
+  min-height: 3.5rem;
+  font-size: 1.75rem;
+  font-weight: 650;
+}
+
+.field-error {
+  font-size: 0.95rem;
+  color: var(--danger);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.form-actions .button {
+  flex: 1 0 100%;
+}
+
+.form-actions .button-plain {
+  flex: 1;
+}
+
+/* Login and register */
+
+.auth {
+  display: grid;
+  gap: 1.5rem;
+  justify-items: center;
+  align-content: center;
+  min-height: 100vh;
+  padding: 1.25rem;
+}
+
+.auth-card {
+  width: min(24rem, 100%);
+  padding: 1.75rem;
+}
+
+.auth-card h1 {
+  font-size: 1.4rem;
+}
+
+.auth-footer {
+  color: var(--ink-soft);
+}
+
+/* Logbook */
+
+.month-nav {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logbook {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.logbook th,
+.logbook td {
+  padding: 0.35rem 0.25rem;
+  text-align: center;
+  border-top: 1px solid var(--line);
+}
+
+.logbook thead th {
+  padding-bottom: 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.25;
+  vertical-align: top;
+  border-top: 0;
+}
+
+.logbook thead .pad {
+  display: block;
+  margin: 0 auto 0.35rem;
+}
+
+.logbook th:first-child {
+  text-align: left;
+}
+
+.logbook tbody th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.weekday {
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.cell {
+  width: 100%;
+  max-width: 5rem;
+  min-height: 2.4rem;
+  font-weight: 600;
+  background: var(--tint);
+  border: 1px solid transparent;
+  border-radius: 6px;
+}
+
+.cell:hover {
+  border-color: var(--ink);
+}
+
+.cell-empty {
+  font-weight: 400;
+  color: var(--ink-soft);
+  background: none;
+}
+
+.cell[aria-pressed='true'] {
+  color: var(--surface);
+  background: var(--ink);
+}
+
+/* Reports */
+
+.report-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  align-items: start;
+}
+
+.tabs {
+  display: flex;
+  margin-top: 1.75rem;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid #8794a8;
+  border-radius: 6px;
+}
+
+.tabs button {
+  min-height: 2.65rem;
+  padding: 0 1rem;
+  background: none;
+  border: 0;
+}
+
+.tabs button + button {
+  border-left: 1px solid var(--line);
+}
+
+.tabs button[aria-pressed='true'] {
+  font-weight: 650;
+  color: var(--surface);
+  background: var(--ink);
+}
+
+.tabs button:focus-visible {
+  outline-offset: -4px;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  padding: 0.5rem 0;
+}
+
+.summary dt {
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.summary dd {
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.summary small {
+  font-size: 0.9rem;
+}
+
+.daily-list {
+  padding: 0;
+  list-style: none;
+}
+
+.daily-list li {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.daily-list strong {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Phones */
+
+@media (max-width: 760px) {
+  .readings-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .form-column {
+    position: static;
+    scroll-margin-top: 1rem;
+  }
+
+  .account-name,
+  .weekday {
+    display: none;
+  }
+
+  .card {
+    padding: 1rem;
+  }
+
+  .logbook thead th {
+    font-size: 0.75rem;
+  }
+
+  .tabs {
+    width: 100%;
+    margin-top: 0;
+  }
+
+  .tabs button {
+    flex: 1;
+    padding: 0 0.4rem;
+    font-size: 0.95rem;
+  }
+
+  .summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
