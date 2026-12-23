@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { SLOTS, validateReading } from '../../../shared/readings.js';
+import { validateReading } from '../../../shared/readings.js';
 import { useAuth } from '../AuthContext.jsx';
 import { api } from '../api.js';
 import { getUserToday } from '../dates.js';
 import Field from './Field.jsx';
+import SlotPicker from './SlotPicker.jsx';
 
 /**
  * Adds a reading, or edits one when `initial` has an id.
@@ -80,19 +81,7 @@ export default function ReadingForm({ initial, autoFocus, onSaved, onDeleted, on
         error={errors.date}
         onChange={updateWith(setDate)}
       />
-      <Field
-        label="Time slot"
-        as="select"
-        value={slot}
-        error={errors.slot}
-        onChange={updateWith(setSlot)}
-      >
-        {SLOTS.map(({ id, label }) => (
-          <option key={id} value={id}>
-            {label}
-          </option>
-        ))}
-      </Field>
+      <SlotPicker value={slot} error={errors.slot} onChange={updateWith(setSlot)} />
       <Field
         label="Glucose (mg/dl)"
         className="value-input"

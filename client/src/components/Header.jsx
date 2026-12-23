@@ -17,18 +17,20 @@ export default function Header() {
 
   return (
     <header className="header">
-      <Logo />
-      <nav className="nav">
-        <NavLink to="/" end>
-          Logbook
-        </NavLink>
-        <NavLink to="/reports">Reports</NavLink>
-      </nav>
-      <div className="account">
-        <span className="account-name">{user.name}</span>
-        <button type="button" className="button-plain" onClick={handleLogout}>
-          Log out
-        </button>
+      <div className="header-inner">
+        <Logo />
+        <nav className="nav">
+          <NavLink to="/" end>
+            Logbook
+          </NavLink>
+          <NavLink to="/reports">Reports</NavLink>
+        </nav>
+        <div className="account">
+          <span className="account-name">{user.name}</span>
+          <button type="button" className="button-plain" onClick={handleLogout}>
+            Log out
+          </button>
+        </div>
       </div>
       {error && (
         <p className="alert" role="alert">
